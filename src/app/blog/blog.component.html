@@ -25,10 +25,17 @@
               @if (post.description) {
                 <p class="post-description default-font">{{ post.description }}</p>
               }
+              <div class="demo-callout default-font">
+                <i class="fa-solid fa-circle-play" aria-hidden="true"></i>
+                <div>
+                  <strong>Try the live demo</strong>
+                  <p>Open the app and select <strong>Try Demo</strong> to test it yourself. You can use a sample statement below while exploring.</p>
+                </div>
+              </div>
               <div class="project-actions">
                 <button class="custom-button bounce-button" (click)="openPortfolioModal()">
                   <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                  View Project
+                  Open app to Try Demo
                 </button>
               </div>
               <section class="statement-downloads" aria-labelledby="statement-downloads-title">
