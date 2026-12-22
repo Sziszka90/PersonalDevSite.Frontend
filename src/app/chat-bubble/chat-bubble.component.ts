@@ -23,7 +23,7 @@ export class ChatBubbleComponent {
   loadingMessage = signal('');
   showBubble = false;
   messages = signal<{ text: string, sender: 'user' | 'assistant' }[]>([
-    { text: 'Hi! I\'m the AI chat assistant for this personal website. Feel free to ask me anything about Szilard\'s experience, skills, or projects. The first reply may take a little longer while the chat service starts up—thanks for your patience!', sender: 'assistant' }
+    { text: 'Hi! I\'m the AI chat assistant for this personal website. Feel free to ask me anything about Szilard\'s experience, skills, or projects!', sender: 'assistant' }
   ]);
   private previousResponseId: string | null = null;
   private hasStartedChatRequest = false;

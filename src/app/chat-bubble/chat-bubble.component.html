@@ -12,22 +12,28 @@
   @if (showBubble) {
     <div class="chat-window">
       <div class="chat-header default-font">Chat</div>
-      @if (loading()) {
-        <div class="chat-loader" role="status" aria-live="polite">
-          <div class="chat-loader-dots" aria-hidden="true">
-            <div class="dot"></div>
-            <div class="dot"></div>
-            <div class="dot"></div>
-          </div>
-          <span>{{ loadingMessage() }}</span>
-        </div>
-      }
       <div class="chat-body" #chatBody>
-        @for (msg of messages(); track msg) {
+        @for (msg of messages(); track msg; let i = $index) {
           <div>
             <div [ngClass]="{'chat-message': true, 'user': msg.sender === 'user', 'assistant': msg.sender === 'assistant'}">
               {{ msg.text }}
             </div>
+            @if (i === 0 && msg.sender === 'assistant') {
+              <div class="chat-welcome-note" role="note">
+                <span class="chat-welcome-icon" aria-hidden="true">⏳</span>
+                <span><strong>First reply may take a little longer.</strong> The chat service may need a moment to start up.</span>
+              </div>
+            }
+          </div>
+        }
+        @if (loading()) {
+          <div class="chat-loader" role="status" aria-live="polite">
+            <div class="chat-loader-dots" aria-hidden="true">
+              <div class="dot"></div>
+              <div class="dot"></div>
+              <div class="dot"></div>
+            </div>
+            <span>{{ loadingMessage() }}</span>
           </div>
         }
       </div>
