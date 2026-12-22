@@ -13,10 +13,13 @@
     <div class="chat-window">
       <div class="chat-header default-font">Chat</div>
       @if (loading()) {
-        <div class="chat-loader">
-          <div class="dot"></div>
-          <div class="dot"></div>
-          <div class="dot"></div>
+        <div class="chat-loader" role="status" aria-live="polite">
+          <div class="chat-loader-dots" aria-hidden="true">
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+          </div>
+          <span>{{ loadingMessage() }}</span>
         </div>
       }
       <div class="chat-body" #chatBody>

@@ -20,11 +20,13 @@ export class ChatBubbleComponent {
   message = '';
   response = '';
   loading = signal(false);
+  loadingMessage = signal('');
   showBubble = false;
   messages = signal<{ text: string, sender: 'user' | 'assistant' }[]>([
-    { text: 'Hi! I\'m the AI chat assistant for this personal website. Feel free to ask me anything about Szilard\'s experience, skills, or projects!', sender: 'assistant' }
+    { text: 'Hi! I\'m the AI chat assistant for this personal website. Feel free to ask me anything about Szilard\'s experience, skills, or projects. The first reply may take a little longer while the chat service starts up—thanks for your patience!', sender: 'assistant' }
   ]);
   private previousResponseId: string | null = null;
+  private hasStartedChatRequest = false;
   dragOffsetX = 0;
   dragOffsetY = 0;
   dragging = false;
@@ -86,6 +88,10 @@ export class ChatBubbleComponent {
     const msgToSend = this.message;
     this.message = '';
     this.loading.set(true);
+    this.loadingMessage.set(this.hasStartedChatRequest
+      ? 'Reviewing the details and putting together a helpful answer. More involved questions can take a little longer.'
+      : 'Starting the chat and reviewing your question. The first reply can take a little longer while the service wakes up.');
+    this.hasStartedChatRequest = true;
     this.messages.update(messages => [
       ...messages,
       { text: msgToSend, sender: 'user' }
@@ -125,6 +131,7 @@ export class ChatBubbleComponent {
         return updatedMessages;
       });
       this.loading.set(false);
+      this.loadingMessage.set('');
       if (!responseTopShown) this.scrollToResponseTop();
     }).catch(() => {
       this.messages.update(messages => {
@@ -136,6 +143,7 @@ export class ChatBubbleComponent {
         return updatedMessages;
       });
       this.loading.set(false);
+      this.loadingMessage.set('');
       this.scrollToResponseTop();
     });
   }
